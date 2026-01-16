@@ -39,6 +39,11 @@ export class CreateTeamsTable1768565255779 implements MigrationInterface {
             type: 'timestamp',
             default: null,
           },
+          {
+            name: 'deleted_at',
+            type: 'timestamp',
+            default: null,
+          },
         ],
       }),
     );

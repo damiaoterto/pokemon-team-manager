@@ -15,6 +15,7 @@ export class TeamMapper {
         : [],
       createdAt: raw.createdAt,
       updatedAt: raw.updatedAt,
+      deletedAt: raw.deletedAt,
     });
   }
 
@@ -25,10 +26,6 @@ export class TeamMapper {
     schema.trainerId = domain.trainerId;
     schema.createdAt = domain.createdAt!;
 
-    // Note: Relations are usually handled by saving related entities separately or cascading
-    // But for mapping to persistence strictly for the Team table, this is usually sufficient.
-    // However, if we save Team with TeamPokemons, TypeORM cascade might need them.
-    // Let's set them if they exist.
     if (domain.teamPokemons) {
       schema.teamPokemons = domain.teamPokemons.map((raw) =>
         TeamPokemonMapper.toPersistence(raw),
