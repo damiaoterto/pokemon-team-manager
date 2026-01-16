@@ -1,14 +1,11 @@
+import { BaseEntity } from '@/shared/entities/base.entity';
 import { randomUUID } from 'node:crypto';
 
-export class Trainer {
-  id?: string;
+export class Trainer extends BaseEntity {
   name: string;
   age: number;
   cep: string;
   address: string;
-  createdAt?: Date | null;
-  updatedAt?: Date | null;
-  deletedAt?: Date | null;
 
   static create(props: Trainer): Trainer {
     const data = new Trainer();
@@ -24,5 +21,9 @@ export class Trainer {
     data.deletedAt = props.deletedAt ?? null;
 
     return data;
+  }
+
+  isActive(): boolean {
+    return !this.deletedAt;
   }
 }
