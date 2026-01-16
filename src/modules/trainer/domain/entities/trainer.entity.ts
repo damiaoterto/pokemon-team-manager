@@ -22,8 +22,4 @@ export class Trainer extends BaseEntity {
 
     return data;
   }
-
-  isActive(): boolean {
-    return !this.deletedAt;
-  }
 }
