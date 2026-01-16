@@ -13,6 +13,13 @@ export class CreateTeamPokemons1768566476115 implements MigrationInterface {
         name: 'team_pokemons',
         columns: [
           {
+            name: 'id',
+            generationStrategy: 'uuid',
+            isPrimary: true,
+            type: 'uuid',
+            default: 'uuid_generate_v4()',
+          },
+          {
             name: 'team_id',
             type: 'uuid',
           },

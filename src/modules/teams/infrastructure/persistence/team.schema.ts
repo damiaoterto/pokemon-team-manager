@@ -7,7 +7,9 @@ import {
   PrimaryGeneratedColumn,
   CreateDateColumn,
   UpdateDateColumn,
+  OneToMany,
 } from 'typeorm';
+import { TeamPokemonSchema } from './team-pokemon.schema';
 
 @Entity('teams')
 export class TeamSchema {
@@ -23,6 +25,9 @@ export class TeamSchema {
   @ManyToOne(() => TrainerSchema, (trainer) => trainer.teams)
   @JoinColumn({ name: 'trainerId' })
   trainer: TrainerSchema;
+
+  @OneToMany(() => TeamPokemonSchema, (teamPokemon) => teamPokemon.team)
+  teamPokemons: TeamPokemonSchema[];
 
   @CreateDateColumn()
   createdAt: Date;
