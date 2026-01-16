@@ -13,6 +13,10 @@ export class PokemonService {
     private readonly pokemonRepository: PokemonRepository,
   ) {}
 
+  async allPokemons() {
+    return this.pokemonRepository.findAll();
+  }
+
   async resolvePokemon({ name }: CreatePokemonDTO) {
     const pokemonName = name.toLocaleLowerCase();
     const localPokemon = await this.pokemonRepository.findByName(pokemonName);
