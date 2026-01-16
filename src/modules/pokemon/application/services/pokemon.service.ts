@@ -72,4 +72,40 @@ export class PokemonService {
 
     return newPokemon;
   }
+
+  async sync(name: string) {
+    const pokemonName = name.toLocaleLowerCase();
+
+    this.logger.log(`Syncing pokemon ${pokemonName} from external provider`);
+
+    const externalPokemon = await this.pokemonProvider.getPokemon(pokemonName);
+    if (!externalPokemon) {
+      throw new NotFoundException(
+        `Pokemon '${pokemonName}' not found in provider`,
+      );
+    }
+
+    const localPokemon = await this.pokemonRepository.findByName(pokemonName);
+
+    if (localPokemon) {
+      localPokemon.spriteUrl = externalPokemon.sprites.front_shiny ?? '';
+      localPokemon.types = externalPokemon.types.map((type) => type.type.name);
+      await this.pokemonRepository.update(localPokemon.id!, {
+        spriteUrl: localPokemon.spriteUrl,
+        types: localPokemon.types,
+      });
+      return localPokemon;
+    }
+
+    const newPokemon = Pokemon.create({
+      externalId: externalPokemon.id,
+      name: externalPokemon.name,
+      types: externalPokemon.types.map((type) => type.type.name),
+      spriteUrl: externalPokemon.sprites.front_shiny ?? '',
+    });
+
+    await this.pokemonRepository.save(newPokemon);
+
+    return newPokemon;
+  }
 }

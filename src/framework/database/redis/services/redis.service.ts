@@ -43,14 +43,15 @@ export class RedisService implements OnModuleInit, OnApplicationShutdown {
     return JSON.parse(getValue) as T;
   }
 
-  async set(key: string, value: unknown): Promise<void> {
+  async set(key: string, value: unknown, ttl?: number): Promise<void> {
+    const options = ttl ? { EX: ttl } : undefined;
     if (typeof value === 'object') {
       const strObject = JSON.stringify(value);
-      await this.redisClient.set(key, strObject);
+      await this.redisClient.set(key, strObject, options);
       return;
     }
 
-    await this.redisClient.set(key, value as string);
+    await this.redisClient.set(key, value as string, options);
   }
 
   async del(key: string): Promise<void> {

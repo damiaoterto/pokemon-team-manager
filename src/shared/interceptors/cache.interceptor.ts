@@ -11,6 +11,7 @@ import { Reflector } from '@nestjs/core';
 import { Observable, of, tap } from 'rxjs';
 import { CACHE_KEY_METADATA } from '../decorators/cache-key.decorator';
 import { INVALIDATE_CACHE_METADATA } from '../decorators/invalidate-cache.decorator';
+import { CACHE_TTL_METADATA } from '../decorators/cache-ttl.decorator';
 
 @Injectable()
 export class CacheInterceptor implements NestInterceptor {
@@ -56,12 +57,17 @@ export class CacheInterceptor implements NestInterceptor {
       }
     }
 
+    const ttl = this.reflector.get<number>(
+      CACHE_TTL_METADATA,
+      ctx.getHandler(),
+    );
+
     return next.handle().pipe(
       tap((data) => {
         if (resolvedCacheKey) {
-          this.logger.log(`Set cache key ${resolvedCacheKey}`);
+          this.logger.log(`Set cache key ${resolvedCacheKey} with TTL ${ttl}`);
           this.redisService
-            .set(resolvedCacheKey, data)
+            .set(resolvedCacheKey, data, ttl)
             .catch((error) => this.logger.error(error));
         }
 
