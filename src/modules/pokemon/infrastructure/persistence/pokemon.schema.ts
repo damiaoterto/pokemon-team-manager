@@ -16,10 +16,13 @@ export class PokemonSchema {
   name: string;
 
   @Column()
-  externalId: string;
+  slug: string;
 
   @Column()
-  type: string;
+  externalId: string;
+
+  @Column('jsonb')
+  types: string[];
 
   @CreateDateColumn()
   createdAt: Date;

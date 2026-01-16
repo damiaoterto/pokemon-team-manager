@@ -19,6 +19,17 @@ export class CreatePokemonsTable1768564638125 implements MigrationInterface {
             isNullable: false,
           },
           {
+            name: 'slug',
+            type: 'varchar(150)',
+            isNullable: false,
+            isUnique: true,
+          },
+          {
+            name: 'types',
+            type: 'json',
+            isNullable: false,
+          },
+          {
             name: 'external_id',
             type: 'integer',
             isUnique: true,

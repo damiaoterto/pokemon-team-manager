@@ -6,7 +6,8 @@ export class PokemonMapper {
     return Pokemon.create({
       id: raw.id,
       name: raw.name,
-      type: raw.type,
+      slug: raw.slug,
+      types: raw.types,
       createdAt: raw.createdAt,
       updatedAt: raw.updatedAt,
       deletedAt: raw.deletedAt,
@@ -18,7 +19,8 @@ export class PokemonMapper {
 
     schema.id = domain.id!;
     schema.name = domain.name;
-    schema.type = domain.type;
+    schema.slug = domain.slug;
+    schema.types = domain.types;
 
     schema.createdAt = domain.createdAt!;
 
