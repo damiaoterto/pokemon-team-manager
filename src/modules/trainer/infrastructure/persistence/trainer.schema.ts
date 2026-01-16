@@ -1,10 +1,12 @@
 import { TeamSchema } from '@/modules/teams/infrastructure/persistence/team.schema';
+import { TrainerAddressSchema } from './trainer-address.schema';
 import {
   Column,
   CreateDateColumn,
   DeleteDateColumn,
   Entity,
   OneToMany,
+  OneToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
@@ -20,14 +22,11 @@ export class TrainerSchema {
   @Column()
   age: number;
 
-  @Column()
-  cep: string;
-
-  @Column()
-  address: string;
-
   @OneToMany(() => TeamSchema, (team) => team.trainer)
   teams: TeamSchema[];
+
+  @OneToOne(() => TrainerAddressSchema, (address) => address.trainer)
+  trainerAddress: TrainerAddressSchema;
 
   @CreateDateColumn()
   createdAt: Date;

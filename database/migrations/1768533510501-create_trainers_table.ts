@@ -24,11 +24,6 @@ export class CreateTrainersTable1768533510501 implements MigrationInterface {
             isNullable: false,
           },
           {
-            name: 'cep',
-            type: 'varchar(13)',
-            isNullable: false,
-          },
-          {
             name: 'address',
             type: 'varchar(90)',
             isNullable: false,

@@ -1,11 +1,12 @@
 import { BaseEntity } from '@/shared/entities/base.entity';
 import { randomUUID } from 'node:crypto';
+import { TrainerAddress } from './trainer-address.entity';
 
 export class Trainer extends BaseEntity {
   name: string;
   age: number;
-  cep: string;
-  address: string;
+
+  trainerAddress?: TrainerAddress;
 
   static create(props: Trainer): Trainer {
     const data = new Trainer();
@@ -13,8 +14,9 @@ export class Trainer extends BaseEntity {
     data.id = props.id ?? randomUUID().toString();
     data.name = props.name;
     data.age = props.age;
-    data.cep = props.cep;
-    data.address = props.address;
+
+    // Note: Assuming we might want to initialize addresses if provided, though typically empty on create
+    data.trainerAddress = props.trainerAddress;
 
     data.createdAt = props.createdAt ?? new Date();
     data.updatedAt = props.updatedAt ?? null;

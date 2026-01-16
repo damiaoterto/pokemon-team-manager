@@ -1,5 +1,6 @@
 import { Trainer } from '../../domain/entities/trainer.entity';
 import { TrainerSchema } from './trainer.schema';
+import { TrainerAddressMapper } from './trainer-address.mapper';
 
 export class TrainerMapper {
   static toDomain(raw: TrainerSchema): Trainer {
@@ -7,11 +8,13 @@ export class TrainerMapper {
       id: raw.id,
       name: raw.name,
       age: raw.age,
-      address: raw.address,
-      cep: raw.cep,
+
       createdAt: raw.createdAt,
       updatedAt: raw.updatedAt,
       deletedAt: raw.deletedAt,
+      trainerAddress: raw.trainerAddress
+        ? TrainerAddressMapper.toDomain(raw.trainerAddress)
+        : undefined, // Type mismatch fix: Trainer entity needs to accept undefined or we cast it. But better to make entity optional.
     });
   }
 
@@ -21,8 +24,12 @@ export class TrainerMapper {
     schema.id = domain.id!;
     schema.name = domain.name;
     schema.age = domain.age;
-    schema.address = domain.address;
-    schema.cep = domain.cep;
+
+    if (domain.trainerAddress) {
+      schema.trainerAddress = TrainerAddressMapper.toPersistence(
+        domain.trainerAddress,
+      );
+    }
 
     schema.createdAt = domain.createdAt!;
 
