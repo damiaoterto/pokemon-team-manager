@@ -1,5 +1,12 @@
 import { CacheInterceptor } from '@/shared/interceptors/cache.interceptor';
-import { Body, Controller, Get, Post, UseInterceptors } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Post,
+  UseInterceptors,
+} from '@nestjs/common';
 import { CreatePokemonDTO } from '../dtos/create-pokemon.dto';
 import { InvalidateCache } from '@/shared/decorators/invalidate-cache.decorator';
 import { PokemonService } from '@/modules/pokemon/application/services/pokemon.service';
@@ -9,6 +16,12 @@ import { CacheKey } from '@/shared/decorators/cache-key.decorator';
 @UseInterceptors(CacheInterceptor)
 export class PokemonController {
   constructor(private readonly pokemonService: PokemonService) {}
+
+  @Get(':name')
+  @CacheKey('product:{{name}}')
+  async getByName(@Param('name') name: string) {
+    return await this.pokemonService.getByName(name);
+  }
 
   @Get()
   @CacheKey('all_products')

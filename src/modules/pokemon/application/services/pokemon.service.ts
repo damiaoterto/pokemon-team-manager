@@ -13,6 +13,15 @@ export class PokemonService {
     private readonly pokemonRepository: PokemonRepository,
   ) {}
 
+  async getByName(name: string) {
+    const pokemon = await this.pokemonRepository.findByName(name);
+    if (!pokemon) {
+      throw new NotFoundException('pokemon not found');
+    }
+
+    return pokemon;
+  }
+
   async allPokemons() {
     return this.pokemonRepository.findAll();
   }
