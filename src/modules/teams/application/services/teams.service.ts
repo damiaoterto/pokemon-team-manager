@@ -9,6 +9,7 @@ import { Team } from '../../domain/entities/team.entity';
 import { TeamPokemon } from '../../domain/entities/team-pokemon.entity';
 import { TrainerRepository } from '@/modules/trainer/domain/repositories/trainer.repository';
 import { PokemonRepository } from '@/modules/pokemon/domain/repositories/pokemon.repository';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class TeamsService {
@@ -16,6 +17,7 @@ export class TeamsService {
     private readonly teamRepository: TeamRepository,
     private readonly trainerRepository: TrainerRepository,
     private readonly pokemonRepository: PokemonRepository,
+    private readonly configService: ConfigService,
   ) {}
 
   async create(data: CreateTeamDTO): Promise<Team> {
@@ -24,7 +26,9 @@ export class TeamsService {
       throw new NotFoundException('Trainer not found');
     }
 
-    if (data.pokemonIds.length > 5) {
+    const maxPokemons =
+      this.configService.get<number>('MAX_POKEMONS_PER_TEAM') ?? 5;
+    if (data.pokemonIds.length > maxPokemons) {
       throw new BadRequestException('A team can have at most 5 pokemons');
     }
 
