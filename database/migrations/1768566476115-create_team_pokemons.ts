@@ -36,6 +36,7 @@ export class CreateTeamPokemons1768566476115 implements MigrationInterface {
           {
             name: 'updated_at',
             type: 'timestamp',
+            isNullable: true,
             default: null,
           },
         ],

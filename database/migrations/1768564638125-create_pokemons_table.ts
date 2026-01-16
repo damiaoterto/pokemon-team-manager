@@ -35,7 +35,7 @@ export class CreatePokemonsTable1768564638125 implements MigrationInterface {
             isUnique: true,
           },
           {
-            name: 'stripe_url',
+            name: 'sprite_url',
             type: 'varchar(150)',
             isNullable: false,
           },
@@ -52,6 +52,13 @@ export class CreatePokemonsTable1768564638125 implements MigrationInterface {
           {
             name: 'updated_at',
             type: 'timestamp',
+            isNullable: true,
+            default: null,
+          },
+          {
+            name: 'deleted_at',
+            type: 'timestamp',
+            isNullable: true,
             default: null,
           },
         ],

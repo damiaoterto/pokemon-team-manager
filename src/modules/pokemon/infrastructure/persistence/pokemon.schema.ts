@@ -19,7 +19,10 @@ export class PokemonSchema {
   slug: string;
 
   @Column()
-  externalId: string;
+  externalId: number;
+
+  @Column()
+  spriteUrl: string;
 
   @Column('jsonb')
   types: string[];

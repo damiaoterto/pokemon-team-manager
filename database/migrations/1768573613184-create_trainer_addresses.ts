@@ -57,6 +57,7 @@ export class CreateTrainerAddresses1768573613184 implements MigrationInterface {
             name: 'updated_at',
             type: 'timestamp',
             default: null,
+            isNullable: true,
           },
         ],
       }),

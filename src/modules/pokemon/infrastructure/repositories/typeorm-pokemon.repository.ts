@@ -18,6 +18,12 @@ export class TypeOrmPokemonRepository implements PokemonRepository {
     return raws.map((raw) => PokemonMapper.toDomain(raw));
   }
 
+  async findByName(name: string): Promise<Pokemon | null> {
+    const raw = await this.typeOrmRepo.findOne({ where: { name } });
+    if (!raw) return null;
+    return PokemonMapper.toDomain(raw);
+  }
+
   async findById(id: string): Promise<Pokemon | null> {
     const raw = await this.typeOrmRepo.findOne({ where: { id } });
     if (!raw) return null;

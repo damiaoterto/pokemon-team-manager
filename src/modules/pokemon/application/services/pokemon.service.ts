@@ -1,0 +1,42 @@
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { PokemonRepository } from '../../domain/repositories/pokemon.repository';
+import { CreatePokemonDTO } from '../../presentation/http/dtos/create-pokemon.dto';
+import { PokemonProvider } from '../../interfaces/pokemon-provider.interface';
+import { Pokemon } from '../../domain/entities/pokemon.entity';
+
+@Injectable()
+export class PokemonService {
+  private readonly logger = new Logger(PokemonService.name);
+
+  constructor(
+    private readonly pokemonProvider: PokemonProvider,
+    private readonly pokemonRepository: PokemonRepository,
+  ) {}
+
+  async resolvePokemon({ name }: CreatePokemonDTO) {
+    const pokemonName = name.toLocaleLowerCase();
+    const localPokemon = await this.pokemonRepository.findByName(pokemonName);
+
+    if (localPokemon) return localPokemon;
+
+    this.logger.log(
+      `The pokemon ${pokemonName} not exists. Searching on PokéAPI`,
+    );
+
+    const externalPokemon = await this.pokemonProvider.getPokemon(pokemonName);
+    if (!externalPokemon) {
+      throw new NotFoundException(`Pokemon '${pokemonName}' not found`);
+    }
+
+    const newPokemon = Pokemon.create({
+      externalId: externalPokemon.id,
+      name: externalPokemon.name,
+      types: externalPokemon.types.map((type) => type.type.name),
+      spriteUrl: externalPokemon.sprites.front_shiny,
+    });
+
+    await this.pokemonRepository.save(newPokemon);
+
+    return newPokemon;
+  }
+}
