@@ -1,8 +1,10 @@
+import { TeamSchema } from '@/modules/teams/infrastructure/persistence/team.schema';
 import {
   Column,
   CreateDateColumn,
   DeleteDateColumn,
   Entity,
+  OneToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
@@ -23,6 +25,9 @@ export class TrainerSchema {
 
   @Column()
   address: string;
+
+  @OneToMany(() => TeamSchema, (team) => team.trainer)
+  teams: TeamSchema[];
 
   @CreateDateColumn()
   createdAt: Date;
