@@ -1,6 +1,7 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { PokemonRepository } from '../../domain/repositories/pokemon.repository';
 import { CreatePokemonDTO } from '../../presentation/http/dtos/create-pokemon.dto';
+import { UpdatePokemonDTO } from '../../presentation/http/dtos/update-pokemon.dto';
 import { PokemonProvider } from '../../interfaces/pokemon-provider.interface';
 import { Pokemon } from '../../domain/entities/pokemon.entity';
 
@@ -12,6 +13,25 @@ export class PokemonService {
     private readonly pokemonProvider: PokemonProvider,
     private readonly pokemonRepository: PokemonRepository,
   ) {}
+
+  async getById(id: string) {
+    const pokemon = await this.pokemonRepository.findById(id);
+    if (!pokemon) {
+      throw new NotFoundException('Pokemon not found');
+    }
+    return pokemon;
+  }
+
+  async update(id: string, data: UpdatePokemonDTO) {
+    const pokemon = await this.getById(id);
+    await this.pokemonRepository.update(id, data);
+    return { ...pokemon, ...data };
+  }
+
+  async delete(id: string) {
+    await this.getById(id);
+    return this.pokemonRepository.delete(id);
+  }
 
   async getByName(name: string) {
     const pokemon = await this.pokemonRepository.findByName(name);

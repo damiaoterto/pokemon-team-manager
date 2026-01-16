@@ -43,4 +43,12 @@ export class TypeOrmTeamRepository implements TeamRepository {
     const schema = TeamMapper.toPersistence(data);
     await this.typeOrmRepo.save(schema);
   }
+
+  async update(id: string, data: Partial<Team>): Promise<void> {
+    await this.typeOrmRepo.update(id, data as any);
+  }
+
+  async delete(id: string): Promise<void> {
+    await this.typeOrmRepo.delete(id);
+  }
 }

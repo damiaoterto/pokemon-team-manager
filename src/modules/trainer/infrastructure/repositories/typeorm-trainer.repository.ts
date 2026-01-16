@@ -28,4 +28,12 @@ export class TypeOrmTrainerRepository implements TrainerRepository {
     const schema = TrainerMapper.toPersistence(data);
     await this.typeOrmRepo.save(schema);
   }
+
+  async update(id: string, data: Partial<Trainer>): Promise<void> {
+    await this.typeOrmRepo.update(id, data as any);
+  }
+
+  async delete(id: string): Promise<void> {
+    await this.typeOrmRepo.delete(id);
+  }
 }

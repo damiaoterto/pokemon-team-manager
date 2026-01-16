@@ -34,4 +34,12 @@ export class TypeOrmPokemonRepository implements PokemonRepository {
     const schema = PokemonMapper.toPersistence(data);
     await this.typeOrmRepo.save(schema);
   }
+
+  async update(id: string, data: Partial<Pokemon>): Promise<void> {
+    await this.typeOrmRepo.update(id, data as any);
+  }
+
+  async delete(id: string): Promise<void> {
+    await this.typeOrmRepo.delete(id);
+  }
 }
