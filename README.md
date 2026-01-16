@@ -1,98 +1,119 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Pokemon Team Manager
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Uma aplicação robusta em Node.js/NestJS para gerenciamento de times e treinadores de Pokémon, integrada com PokeAPI e ViaCEP.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## 🚀 Começando
 
-## Description
+Siga estas instruções para rodar o projeto em sua máquina local.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+### Pré-requisitos
 
-## Project setup
+- **Node.js** (v20 ou superior recomendado)
+- **Docker** e **Docker Compose**
+
+### 📥 Clonando o Repositório
 
 ```bash
-$ npm install
+git clone <URL_DO_SEU_REPOSITORIO>
+cd pokemon-team-manager
 ```
 
-## Compile and run the project
+### ⚙️ Configuração
+
+1. **Variáveis de Ambiente**:
+   Copie o arquivo de exemplo de ambiente:
+   ```bash
+   cp .env.example .env
+   ```
+   _Nota: O arquivo `.env.example` já vem pré-configurado para o setup Docker fornecido._
+
+### 🐳 Rodando com Docker (Recomendado)
+
+Para rodar a aplicação completa (App + Banco de Dados + Cache + Migrations) usando Docker Compose:
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+docker compose --env-file .env up -d --build
 ```
 
-## Run tests
+Este comando irá:
 
-```bash
-# unit tests
-$ npm run test
+1. Iniciar o PostgreSQL (`database`).
+2. Iniciar o Redis (`cache`).
+3. Buildar e iniciar a aplicação NestJS (`application`) na porta `3000`.
+4. Rodar as migrações do banco de dados (`migrations`).
 
-# e2e tests
-$ npm run test:e2e
+### 🛠️ Instalação Manual (Local)
 
-# test coverage
-$ npm run test:cov
-```
+Se preferir rodar a aplicação localmente (mas ainda usando Docker para BD/Cache):
 
-## Deployment
+1. **Investigar Infraestrutura**:
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+   ```bash
+   docker compose up -d database cache
+   ```
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+2. **Instalar Dependências**:
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+   ```bash
+   npm install
+   ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+3. **Rodar Migrações**:
 
-## Resources
+   ```bash
+   npm run migration:run
+   ```
 
-Check out a few resources that may come in handy when working with NestJS:
+4. **Iniciar a Aplicação**:
+   ```bash
+   npm run start:dev
+   ```
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+### 📖 Documentação (Swagger)
 
-## Support
+Uma vez que a aplicação esteja rodando, acesse a documentação interativa da API em:
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+**[http://localhost:3000/api](http://localhost:3000/api)**
 
-## Stay in touch
+### 🧪 Comandos Adicionais
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+- **Rodar Testes**: `npm run test`
+- **Formatar Código**: `npm run format`
+- **Lint Código**: `npm run lint`
 
-## License
+### 🏗️ Arquitetura e Design
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+O projeto segue uma abordagem de **Arquitetura Hexagonal (Portas e Adaptadores)** para garantir separação de responsabilidades, testabilidade e manutenibilidade.
+
+- **Framework**: `NestJS` por sua modularidade e capacidades de injeção de dependência.
+- **Banco de Dados**: `PostgreSQL` com `TypeORM` para gerenciamento robusto de dados e mapeamento objeto-relacional.
+- **Cache**: `Redis` é usado para cachear requisições GET, melhorando a performance para endpoints de alto tráfego.
+- **Serviços Externos**:
+  - **PokeAPI**: Busca dados de Pokémon. Implementado via padrão **Adapter** para desacoplar a API externa da lógica de domínio.
+  - **ViaCEP**: Autocompleta endereços de treinadores. Também implementado via padrão **Adapter**.
+
+#### Decisões de Design Chave
+
+1. **Conceitos de Domain-Driven Design (DDD)**:
+   - Clara separação entre `Domain` (Entidades, Interfaces de Repositório), `Application` (Serviços, Casos de Uso), `Infrastructure` (Persistência, Adaptadores) e `Presentation` (Controllers, DTOs).
+2. **Padrões de Projeto**:
+   - **Repository Pattern**: Camada de abstração entre domínio e mapeamento de dados.
+   - **Adapter Pattern**: Para integrações de API externa (`ViaCepAdapter`, `PokeApiAdapter`).
+   - **Decorator Pattern**: Decorators customizados para cache (`@CacheKey`, `@CacheTTL`, `@InvalidateCache`).
+3. **Estratégia de Cache**:
+   - Cache automatizado para requisições `GET` com TTL configurável.
+   - Invalidação inteligente de cache: Modificar uma entidade (Criar/Atualizar/Deletar) invalida automaticamente as chaves de cache relacionadas (ex: criar um time invalida `all_teams`).
+
+### ℹ️ Observações
+
+- **Banco de Dados**:
+  - Host: `localhost` (externo) / `database` (interno)
+  - Porta: `5432`
+  - Usuário/Senha: Definidos no `.env` (Padrão: `postgres`/`postgres` para dev local)
+- **Redis**:
+  - Host: `localhost` (externo) / `cache` (interno)
+  - Porta: `6379`
+- **Estratégia de Cache**: A aplicação usa Redis para cachear respostas (TTL padrão de 1h).
+- **Regras de Negócio**:
+  - Times são limitados a 5 Pokémons.
+  - Treinadores têm endereços preenchidos automaticamente via `cep`.
