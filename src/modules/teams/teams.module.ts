@@ -9,9 +9,11 @@ import { TeamsController } from './presentation/http/v1/teams.controller';
 import { TeamsService } from './application/services/teams.service';
 import { TrainerModule } from '../trainer/trainer.module';
 import { PokemonModule } from '../pokemon/pokemon.module';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
+    ConfigModule,
     HttpModule,
     TypeOrmModule.forFeature([TeamSchema, TeamPokemonSchema]),
     forwardRef(() => TrainerModule),

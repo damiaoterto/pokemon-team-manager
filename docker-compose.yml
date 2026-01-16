@@ -1,4 +1,27 @@
 services:
+  application:
+    build:
+      context: .
+    ports:
+      - "3000:3000"
+    depends_on:
+      - database
+      - cache
+    env_file:
+      - .env
+    networks:
+      - pokemon-team-manager
+
+  migrations:
+    build:
+      context: .
+      target: builder
+    depends_on:
+      - database
+    command: npm run migration:run
+    networks:
+      - pokemon-team-manager
+
   database:
     image: postgres:alpine
     ports:
