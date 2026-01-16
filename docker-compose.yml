@@ -7,3 +7,18 @@ services:
       - POSTGRES_DB=${DATABASE_NAME}
       - POSTGRES_USER=${DATABASE_USER}
       - POSTGRES_PASSWORD=${DATABASE_PASSWORD}
+    networks:
+      - pokemon-team-manager
+
+  cache:
+    image: redis:8.4.0-alpine
+    ports:
+      - "6379:6379"
+    command: redis-server --requirepass "${REDIS_PASSWORD}"
+    networks:
+      - pokemon-team-manager
+
+
+networks:
+  pokemon-team-manager:
+    driver: bridge
