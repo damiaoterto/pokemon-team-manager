@@ -1,3 +1,4 @@
+import { TYPEORM_DEFAULT_ENTITIES_DIR } from '@/shared/constants';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModuleAsyncOptions } from '@nestjs/typeorm';
 
@@ -10,6 +11,7 @@ export const typeOrmAsyncConf: TypeOrmModuleAsyncOptions = {
     username: config.get<string>('database.username'),
     password: config.get<string>('database.password'),
     database: config.get<string>('database.database'),
+    entities: [TYPEORM_DEFAULT_ENTITIES_DIR],
   }),
   inject: [ConfigService],
 };
