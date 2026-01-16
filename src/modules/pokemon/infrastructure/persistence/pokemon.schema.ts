@@ -16,6 +16,9 @@ export class PokemonSchema {
   name: string;
 
   @Column()
+  externalId: string;
+
+  @Column()
   type: string;
 
   @CreateDateColumn()

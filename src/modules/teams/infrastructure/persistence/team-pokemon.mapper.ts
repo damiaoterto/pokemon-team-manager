@@ -8,7 +8,7 @@ export class TeamPokemonMapper {
       id: raw.id,
       teamId: raw.teamId,
       pokemonId: raw.pokemonId,
-      pokemon: raw.pokemons ? PokemonMapper.toDomain(raw.pokemons) : undefined,
+      pokemon: raw.pokemon ? PokemonMapper.toDomain(raw.pokemon) : undefined,
       createdAt: raw.createdAt,
       updatedAt: raw.updatedAt,
     });

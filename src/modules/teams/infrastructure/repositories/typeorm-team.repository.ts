@@ -17,7 +17,7 @@ export class TypeOrmTeamRepository implements TeamRepository {
     const raws = await this.typeOrmRepo.find({
       relations: {
         teamPokemons: {
-          pokemons: true,
+          pokemon: true,
         },
         trainer: true,
       },
@@ -30,7 +30,7 @@ export class TypeOrmTeamRepository implements TeamRepository {
       where: { id },
       relations: {
         teamPokemons: {
-          pokemons: true,
+          pokemon: true,
         },
         trainer: true,
       },

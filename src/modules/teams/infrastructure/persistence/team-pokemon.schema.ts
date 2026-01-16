@@ -9,8 +9,8 @@ import {
   DeleteDateColumn,
   CreateDateColumn,
 } from 'typeorm';
-import { TeamSchema } from './team.schema';
 import { PokemonSchema } from '@/modules/pokemon/infrastructure/persistence/pokemon.schema';
+import { TeamSchema } from './team.schema';
 
 @Entity('team_pokemons')
 @Unique(['team', 'pokemon'])
@@ -30,7 +30,7 @@ export class TeamPokemonSchema {
 
   @ManyToOne(() => PokemonSchema)
   @JoinColumn({ name: 'pokemonId' })
-  pokemons: PokemonSchema;
+  pokemon: PokemonSchema;
 
   @CreateDateColumn()
   createdAt: Date;
