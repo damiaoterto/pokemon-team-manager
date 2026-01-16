@@ -28,6 +28,16 @@ export class CreateTeamPokemons1768566476115 implements MigrationInterface {
             type: 'uuid',
             isUnique: true,
           },
+          {
+            name: 'created_at',
+            type: 'timestamp',
+            default: 'now()',
+          },
+          {
+            name: 'updated_at',
+            type: 'timestamp',
+            default: null,
+          },
         ],
       }),
     );

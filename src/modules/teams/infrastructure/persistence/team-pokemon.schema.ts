@@ -5,6 +5,9 @@ import {
   ManyToOne,
   PrimaryGeneratedColumn,
   Unique,
+  UpdateDateColumn,
+  DeleteDateColumn,
+  CreateDateColumn,
 } from 'typeorm';
 import { TeamSchema } from './team.schema';
 import { PokemonSchema } from '@/modules/pokemon/infrastructure/persistence/pokemon.schema';
@@ -28,4 +31,13 @@ export class TeamPokemonSchema {
   @ManyToOne(() => PokemonSchema)
   @JoinColumn({ name: 'pokemonId' })
   pokemons: PokemonSchema;
+
+  @CreateDateColumn()
+  createdAt: Date;
+
+  @UpdateDateColumn()
+  updatedAt: Date;
+
+  @DeleteDateColumn()
+  deletedAt: Date;
 }

@@ -1,0 +1,46 @@
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { Team } from '../../domain/entities/team.entity';
+import { TeamRepository } from '../../domain/repositories/team.repository';
+import { TeamSchema } from '../persistence/team.schema';
+import { TeamMapper } from '../persistence/team.mapper';
+
+@Injectable()
+export class TypeOrmTeamRepository implements TeamRepository {
+  constructor(
+    @InjectRepository(TeamSchema)
+    private readonly typeOrmRepo: Repository<TeamSchema>,
+  ) {}
+
+  async findAll(): Promise<Team[]> {
+    const raws = await this.typeOrmRepo.find({
+      relations: {
+        teamPokemons: {
+          pokemons: true,
+        },
+        trainer: true,
+      },
+    });
+    return raws.map((raw) => TeamMapper.toDomain(raw));
+  }
+
+  async findById(id: string): Promise<Team | null> {
+    const raw = await this.typeOrmRepo.findOne({
+      where: { id },
+      relations: {
+        teamPokemons: {
+          pokemons: true,
+        },
+        trainer: true,
+      },
+    });
+    if (!raw) return null;
+    return TeamMapper.toDomain(raw);
+  }
+
+  async save(data: Team): Promise<void> {
+    const schema = TeamMapper.toPersistence(data);
+    await this.typeOrmRepo.save(schema);
+  }
+}
