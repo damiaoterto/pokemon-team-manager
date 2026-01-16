@@ -7,4 +7,5 @@ export abstract class TeamRepository implements BaseRepository<Team> {
   abstract save(data: Team): Promise<void>;
   abstract update(id: string, data: Partial<Team>): Promise<void>;
   abstract delete(id: string): Promise<void>;
+  abstract countByTrainerId(trainerId: string): Promise<number>;
 }

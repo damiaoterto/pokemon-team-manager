@@ -25,7 +25,9 @@ export class TrainerSchema {
   @OneToMany(() => TeamSchema, (team) => team.trainer)
   teams: TeamSchema[];
 
-  @OneToOne(() => TrainerAddressSchema, (address) => address.trainer)
+  @OneToOne(() => TrainerAddressSchema, (address) => address.trainer, {
+    cascade: ['insert', 'update'],
+  })
   trainerAddress: TrainerAddressSchema;
 
   @CreateDateColumn()

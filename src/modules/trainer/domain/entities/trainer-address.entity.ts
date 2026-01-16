@@ -20,6 +20,7 @@ export class TrainerAddress extends BaseEntity {
     entity.neighborhood = props.neighborhood!;
     entity.city = props.city!;
     entity.state = props.state!;
+    // We use ! because these will be populated by TypeORM cascade or are explicitly optional during creation before save
     entity.trainerId = props.trainerId!;
     entity.trainer = props.trainer!;
 

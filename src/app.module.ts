@@ -8,10 +8,13 @@ import { RedisModule } from '@/framework/database/redis/redis.module';
 import { PokemonModule } from './modules/pokemon/pokemon.module';
 import { TeamsModule } from './modules/teams/teams.module';
 import pokeApiConfig from './config/poke-api.config';
+import viacepConfig from './config/viacep.config';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ load: [databaseConfig, pokeApiConfig] }),
+    ConfigModule.forRoot({
+      load: [databaseConfig, pokeApiConfig, viacepConfig],
+    }),
     TypeOrmModule.forRootAsync(typeOrmAsyncConf),
     RedisModule.forRoot(),
     PokemonModule,

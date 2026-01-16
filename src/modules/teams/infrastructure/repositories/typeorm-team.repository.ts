@@ -51,4 +51,12 @@ export class TypeOrmTeamRepository implements TeamRepository {
   async delete(id: string): Promise<void> {
     await this.typeOrmRepo.delete(id);
   }
+
+  async countByTrainerId(trainerId: string): Promise<number> {
+    return this.typeOrmRepo.count({
+      where: {
+        trainer: { id: trainerId },
+      },
+    });
+  }
 }

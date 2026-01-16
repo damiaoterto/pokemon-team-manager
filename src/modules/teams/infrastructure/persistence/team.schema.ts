@@ -27,7 +27,9 @@ export class TeamSchema {
   @JoinColumn({ name: 'trainerId' })
   trainer: TrainerSchema;
 
-  @OneToMany(() => TeamPokemonSchema, (teamPokemon) => teamPokemon.team)
+  @OneToMany(() => TeamPokemonSchema, (teamPokemon) => teamPokemon.team, {
+    cascade: true,
+  })
   teamPokemons: TeamPokemonSchema[];
 
   @CreateDateColumn()
